@@ -16,7 +16,7 @@ const AdminLogin = () => {
         body: JSON.stringify({ email, password }),
       });
       const data = await res.json();
-    if (data.success && data.token) {
+   if (data.success && data.token) {
     localStorage.setItem('adminToken', data.token);
     localStorage.setItem('adminLoggedIn', 'true');
     navigate('/iHEID1JWLUto8s7');
