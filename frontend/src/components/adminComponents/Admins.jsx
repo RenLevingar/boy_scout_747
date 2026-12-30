@@ -4,7 +4,11 @@ const Admins = () => {
     const [admins, setAdmins] = useState([]);
 
     useEffect(() => {
-        fetch('https://troop747backend.onrender.com/api/admin')
+        fetch('https://boy-scout-747-backend.onrender.com/api/admin', {
+    headers: {
+        "Authorization": `Bearer ${localStorage.getItem("adminToken")}`
+    },
+})
             .then((res) => res.json())
             .then((data) => {
                 if (data.success) {
@@ -18,9 +22,12 @@ const Admins = () => {
 
     const deleteAdmin = (adminId) => {
         if (window.confirm('Are you sure you want to delete this admin?')) {
-            fetch(`https://troop747backend.onrender.com/api/admin/deleteAdmin/${adminId}`, {
-                method: 'DELETE',
-            })
+            fetch(`https://boy-scout-747-backend.onrender.com/api/admin/deleteAdmin/${adminId}`, {
+    method: 'DELETE',
+    headers: {
+        "Authorization": `Bearer ${localStorage.getItem("adminToken")}`
+    },
+})
                 .then((res) => res.json())
                 .then((data) => {
                     if (data.success) {
