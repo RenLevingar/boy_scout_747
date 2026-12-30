@@ -5,6 +5,13 @@ import { Link } from 'react-router-dom';
 import Logo from '../assets/Logo.png';
 
 const Header = () => {
+        const isAuthenticated = !!localStorage.getItem('adminToken');
+
+    const handleLogout = () => {
+        localStorage.removeItem('adminToken');
+        localStorage.removeItem('adminLoggedIn');
+        window.location.href = '/';
+    };
     // State management
     const [menuOpen, setMenuOpen] = useState(false);
     const [size, setSize] = useState({
@@ -93,6 +100,16 @@ const Header = () => {
                         <Link to="/resources">Resources</Link>
                         <span className="absolute left-0 bottom-0 w-full h-[2px] bg-white scale-x-0 group-hover:scale-x-100 transition-transform duration-250 ease-out origin-bottom-right group-hover:origin-bottom-left"></span>
                     </div>
+                    {isAuthenticated && (
+    <>
+        <Link to="/iHEID1JWLUto8s7">
+            Admin Dashboard
+        </Link>
+        <button onClick={handleLogout}>
+            Logout
+        </button>
+    </>
+)}
                 </div>
             </div>
 
@@ -144,6 +161,19 @@ const Header = () => {
                     <Link to="/photos" onClick={() => setMenuOpen(false)}>Photos</Link>
                     <Link to="/eagles-nest" onClick={() => setMenuOpen(false)}>Eagles Nest</Link>
                     <Link to="/resources" onClick={() => setMenuOpen(false)}>Resources</Link>
+                    {isAuthenticated && (
+    <>
+        <Link
+            to="/iHEID1JWLUto8s7"
+            onClick={() => setMenuOpen(false)}
+        >
+            Admin Dashboard
+        </Link>
+        <button onClick={handleLogout}>
+            Logout
+        </button>
+    </>
+)}
                 </nav>
             </div>
         </header>
