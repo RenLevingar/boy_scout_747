@@ -67,9 +67,12 @@ const Events = () => {
       end: adjustDateForSave(editingEvent.end),
     };
 
-    fetch(`https://troop747backend.onrender.com/api/events/${editingEventId}`, {
+   fetch(`https://boy-scout-747-backend.onrender.com/api/events/${editingEventId}`, {
       method: "PUT",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+  'Content-Type': 'application/json',
+  'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
+},
       body: JSON.stringify(adjustedEvent),
     })
       .then((res) => res.json())
@@ -92,9 +95,12 @@ const Events = () => {
 
   const handleDelete = (eventId) => {
     if (window.confirm("Are you sure you want to delete this event?")) {
-      fetch(`https://troop747backend.onrender.com/api/events/${eventId}`, {
-        method: "DELETE",
-      })
+    fetch(`https://boy-scout-747-backend.onrender.com/api/events/${eventId}`, {
+    method: "DELETE",
+    headers: {
+        Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+    },
+})
         .then((res) => res.json())
         .then((data) => {
           if (data.success) {
