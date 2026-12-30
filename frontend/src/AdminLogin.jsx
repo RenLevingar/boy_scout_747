@@ -16,16 +16,13 @@ const AdminLogin = () => {
         body: JSON.stringify({ email, password }),
       });
       const data = await res.json();
-      if (data.success) {
-        localStorage.setItem('adminLoggedIn', 'true');
-        navigate('/iHEID1JWLUto8s7');
-      } else {
-        setError(data.message || 'Invalid credentials');
-      }
-    } catch (err) {
-      console.error('Error logging in:', err);
-      setError('An error occurred. Please try again.');
-    }
+    if (data.success && data.token) {
+    localStorage.setItem('adminToken', data.token);
+    localStorage.setItem('adminLoggedIn', 'true');
+    navigate('/iHEID1JWLUto8s7');
+} else {
+    setError('Login failed. Please try again.');
+}
   };
 
   return (
