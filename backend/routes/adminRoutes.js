@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const authMiddleware = require('../middleware/authMiddleware');
 const multer = require('multer');
 const cloudinary = require('cloudinary').v2;
 const { CloudinaryStorage } = require('multer-storage-cloudinary');
@@ -33,10 +34,10 @@ const upload = multer({ storage }).fields([
 ]);
 
 router.post('/login', loginAdmin);
-router.get('/', getAdmins);
-router.delete('/deleteAdmin/:id', deleteAdmin);
+router.get('/', authMiddleware, getAdmins);
+router.delete('/deleteAdmin/:id', authMiddleware, deleteAdmin);
 
-router.post('/createAdmin', async (req, res) => {
+router.post('/createAdmin', authMiddleware, async (req, res) => {
   const { email, password } = req.body;
 
   if (!email || !password) {
@@ -48,22 +49,32 @@ router.post('/createAdmin', async (req, res) => {
     if (existingAdmin) {
       return res.status(400).json({ success: false, message: 'Admin already exists' });
     }
+    const hashedPassword = await bcrypt.hash(password, 12);
 
-    const newAdmin = new Admin({
-      email,
-      password,
-    });
+const newAdmin = new Admin({
+    email,
+    hashedPassword,
+});
 
     await newAdmin.save();
 
-    res.json({ success: true, message: 'Admin created successfully', admin: newAdmin });
-  } catch (error) {
-    console.error('Error creating admin:', error);
-    res.status(500).json({ success: false, message: 'Error creating admin' });
-  }
+res.json({
+    success: true,
+    message: 'Admin created successfully',
+    admin: {
+        _id: newAdmin._id,
+        email: newAdmin.email
+    }
 });
-
-router.post('/uploadPhoto', upload, async (req, res) => {
+    } catch (error) {
+        console.error('Error creating admin:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Error creating admin'
+        });
+    }
+});
+router.post('/uploadPhoto', authMiddleware, upload, async (req, res) => {
   if (!req.files || !req.files['image']) {
     return res.status(400).json({ success: false, message: 'No file uploaded' });
   }
