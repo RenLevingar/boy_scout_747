@@ -8,7 +8,7 @@ const Eagles = () => {
   const [editingEagle, setEditingEagle] = useState({});
 
   useEffect(() => {
-    fetch("https://troop747backend.onrender.com/api/eagles")
+   fetch("https://boy-scout-747-backend.onrender.com/api/eagles")
       .then((res) => res.json())
       .then((data) => {
         if (data.success) {
@@ -30,11 +30,14 @@ const Eagles = () => {
   };
 
   const handleSave = () => {
-    fetch(`https://troop747backend.onrender.com/api/eagles/${editingEagleId}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(editingEagle),
-    })
+   fetch(`https://boy-scout-747-backend.onrender.com/api/eagles/${editingEagleId}`, {
+    method: "PUT",
+    headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${localStorage.getItem("adminToken")}`
+    },
+    body: JSON.stringify(editingEagle),
+})
       .then((res) => res.json())
       .then((data) => {
         if (data.success) {
@@ -53,9 +56,12 @@ const Eagles = () => {
 
   const handleDelete = (eagleId) => {
     if (window.confirm("Are you sure you want to delete this Eagle Scout?")) {
-      fetch(`https://troop747backend.onrender.com/api/eagles/${eagleId}`, {
-        method: "DELETE",
-      })
+     fetch(`https://boy-scout-747-backend.onrender.com/api/eagles/${eagleId}`, {
+    method: "DELETE",
+    headers: {
+        "Authorization": `Bearer ${localStorage.getItem("adminToken")}`
+    },
+})
         .then((res) => res.json())
         .then((data) => {
           if (data.success) {
