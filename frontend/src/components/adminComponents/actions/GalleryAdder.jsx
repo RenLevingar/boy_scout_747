@@ -16,7 +16,7 @@ function GalleryAdder({ photoId }) {
 
     useEffect(() => {
         if (photoId) {
-            fetch(`https://troop747backend.onrender.com/api/photos/${photoId}`)
+            fetch(`https://boy-scout-747-backend.onrender.com/api/photos/${photoId}`)
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
@@ -85,15 +85,18 @@ function GalleryAdder({ photoId }) {
             formDataToSend.append('uploader', formData.uploader);
             formDataToSend.append('uploaded_at', formData.uploaded_at);
 
-            const response = await fetch(
-                photoId
-                    ? `https://troop747backend.onrender.com/api/photos/${photoId}` 
-                    : 'https://troop747backend.onrender.com/api/admin/uploadPhoto', 
-                {
-                    method: photoId ? 'PUT' : 'POST',
-                    body: formDataToSend,
-                }
-            );
+           const response = await fetch(
+    photoId
+        ? `https://boy-scout-747-backend.onrender.com/api/photos/${photoId}`
+        : 'https://boy-scout-747-backend.onrender.com/api/admin/uploadPhoto',
+    {
+        method: photoId ? 'PUT' : 'POST',
+        headers: {
+            "Authorization": `Bearer ${localStorage.getItem("adminToken")}`
+        },
+        body: formDataToSend,
+    }
+);
 
             if (!response.ok) {
                 const errorText = await response.text();
@@ -128,9 +131,12 @@ function GalleryAdder({ photoId }) {
         if (window.confirm('Are you sure you want to delete this photo?')) {
             try {
                 setIsLoading(true);
-                const response = await fetch(`https://troop747backend.onrender.com/api/photos/${photoId}`, {
-                    method: 'DELETE',
-                });
+                const response = await fetch(`https://boy-scout-747-backend.onrender.com/api/photos/${photoId}`, {
+    method: 'DELETE',
+    headers: {
+        "Authorization": `Bearer ${localStorage.getItem("adminToken")}`
+    },
+});
 
                 if (!response.ok) {
                     const errorText = await response.text();
