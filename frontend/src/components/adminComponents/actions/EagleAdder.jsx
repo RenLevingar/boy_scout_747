@@ -69,11 +69,13 @@ function EagleAdder() {
             formDataToSend.append('rank', formData.rank);
             formDataToSend.append('type', formData.type); 
 
-            const response = await fetch('https://troop747backend.onrender.com/api/admin/uploadPhoto', {
-                method: 'POST',
-                body: formDataToSend,
-            });
-
+            const response = await fetch('https://boy-scout-747-backend.onrender.com/api/admin/uploadPhoto', {
+    method: 'POST',
+    headers: {
+        "Authorization": `Bearer ${localStorage.getItem("adminToken")}`
+    },
+    body: formDataToSend,
+});
             if (!response.ok) {
                 const errorText = await response.text();
                 throw new Error(`Request failed! Status: ${response.status}, Response: ${errorText}`);
