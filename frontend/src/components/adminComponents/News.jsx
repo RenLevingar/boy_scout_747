@@ -14,7 +14,7 @@ const News = () => {
   const [editingNews, setEditingNews] = useState({});
 
   useEffect(() => {
-    fetch("https://troop747backend.onrender.com/api/news")
+    fetch("https://boy-scout-747-backend.onrender.com/api/news")
       .then((res) => res.json())
       .then((data) => {
         if (data.success) {
@@ -52,11 +52,14 @@ const News = () => {
       date: Converter(editingNews.date)
     };
 
-    fetch(`https://troop747backend.onrender.com/api/news/${editingNewsId}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newsToSave),
-    })
+    fetch(`https://boy-scout-747-backend.onrender.com/api/news/${editingNewsId}`, {
+    method: "PUT",
+    headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${localStorage.getItem("adminToken")}`
+    },
+    body: JSON.stringify(newsToSave),
+})
       .then((res) => res.json())
       .then((data) => {
         if (data.success) {
@@ -75,9 +78,12 @@ const News = () => {
 
   const handleDelete = (newsId) => {
     if (window.confirm("Are you sure you want to delete this news item?")) {
-      fetch(`https://troop747backend.onrender.com/api/news/${newsId}`, {
-        method: "DELETE",
-      })
+     fetch(`https://boy-scout-747-backend.onrender.com/api/news/${newsId}`, {
+    method: "DELETE",
+    headers: {
+        "Authorization": `Bearer ${localStorage.getItem("adminToken")}`
+    },
+})
         .then((res) => res.json())
         .then((data) => {
           if (data.success) {
