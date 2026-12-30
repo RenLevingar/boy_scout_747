@@ -48,7 +48,7 @@ const loginAdmin = async (req, res) => {
 
 const getAdmins = async (req, res) => {
   try {
-      const admins = await Admin.find({});
+      const admins = await Admin.find({}).select('_id email');
       res.status(200).json({ success: true, data: admins });
   } catch (error) {
       res.status(500).json({ success: false, message: error.message });
@@ -58,6 +58,12 @@ const getAdmins = async (req, res) => {
 const deleteAdmin = async (req, res) => {
   try {
       const { id } = req.params;
+      if (String(id) === String(req.admin.adminId)) {
+    return res.status(400).json({
+        success: false,
+        message: 'You cannot delete your own administrator account'
+    });
+}
       const admin = await Admin.findByIdAndDelete(id);
       if (!admin) {
         return res.status(404).json({ success: false, message: 'Admin not found' });
