@@ -1,32 +1,37 @@
+
 const jwt = require('jsonwebtoken');
-const User = require('../models/users');
 
-// const authMiddleware = async (req, res, next) => {
-//     const token = req.cookies.token;
+const authMiddleware = (req, res, next) => {
+    try {
+        const authHeader = req.headers.authorization;
 
-//     if (!token) {
-//         req.user = null; // No token, so no user logged in
-//         return next();
-//     }
+        if (!authHeader || !authHeader.startsWith('Bearer ')) {
+            return res.status(401).json({
+                success: false,
+                message: 'Authentication required'
+            });
+        }
 
-//     try {
-//         const decoded = jwt.verify(token, process.env.JWT_SECRET);
-//         const user = await User.findById(decoded.userId);
+        const token = authHeader.split(' ')[1];
 
-//         if (!user) {
-//             req.user = null;
-//             return next();
-//         }
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-//         req.user = user;  // Attach full user object to req.user
-//         next();
-//     } catch (error) {
-//         console.error("Token verification failed:", error);
-//         req.user = null;
-//         next();
-//     }
-// };
+        if (!decoded.adminId || decoded.role !== 'admin') {
+            return res.status(403).json({
+                success: false,
+                message: 'Administrator access required'
+            });
+        }
 
-// module.exports = authMiddleware;
+        req.admin = decoded;
+        next();
 
-// Remake to work for only Admin Login, which will be pre-populated inside of Mongo-DB
+    } catch (error) {
+        return res.status(401).json({
+            success: false,
+            message: 'Invalid or expired login. Please log in again.'
+        });
+    }
+};
+
+module.exports = authMiddleware;
