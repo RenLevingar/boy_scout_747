@@ -72,10 +72,13 @@ function EventAdder() {
 
             console.log('Sending data:', { ...formData, image: selectedFile });
 
-            const response = await fetch('https://troop747backend.onrender.com/api/admin/uploadPhoto', {
-                method: 'POST',
-                body: formDataToSend, 
-            });
+           const response = await fetch('https://boy-scout-747-backend.onrender.com/api/admin/uploadPhoto', {
+    method: 'POST',
+    headers: {
+        "Authorization": `Bearer ${localStorage.getItem("adminToken")}`
+    },
+    body: formDataToSend,
+});
 
             if (!response.ok) {
                 const errorText = await response.text();
@@ -89,7 +92,7 @@ function EventAdder() {
                 alert('Event added successfully!');
                 setFormData({
                     title: '',
-                    type: '',
+                    type: 'event',
                     description: '',
                     location: '',
                     start: '',
