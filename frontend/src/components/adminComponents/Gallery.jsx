@@ -8,7 +8,7 @@ const Photos = () => {
     const [editingPhoto, setEditingPhoto] = useState({});
 
     useEffect(() => {
-        fetch('https://troop747backend.onrender.com/api/photos')
+       fetch('https://boy-scout-747-backend.onrender.com/api/photos')
             .then((res) => res.json())
             .then((data) => {
                 if (data.success) {
@@ -39,11 +39,14 @@ const Photos = () => {
     };
 
     const handleSave = () => {
-        fetch(`https://troop747backend.onrender.com/api/photos/${editingPhotoId}`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(editingPhoto),
-        })
+       fetch(`https://boy-scout-747-backend.onrender.com/api/photos/${editingPhotoId}`, {
+    method: "PUT",
+    headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${localStorage.getItem("adminToken")}`
+    },
+    body: JSON.stringify(editingPhoto),
+})
             .then((res) => res.json())
             .then((data) => {
                 if (data.success) {
@@ -62,9 +65,12 @@ const Photos = () => {
 
     const handleDelete = (photoId) => {
         if (window.confirm("Are you sure you want to delete this photo?")) {
-            fetch(`https://troop747backend.onrender.com/api/photos/${photoId}`, {
-                method: "DELETE",
-            })
+            fetch(`https://boy-scout-747-backend.onrender.com/api/photos/${photoId}`, {
+    method: "DELETE",
+    headers: {
+        "Authorization": `Bearer ${localStorage.getItem("adminToken")}`
+    },
+})
                 .then((res) => res.json())
                 .then((data) => {
                     if (data.success) {
