@@ -105,9 +105,12 @@ const Header = () => {
         <Link to="/iHEID1JWLUto8s7">
             Admin Dashboard
         </Link>
-        <button onClick={handleLogout}>
-            Logout
-        </button>
+       <button
+    onClick={handleLogout}
+    className="bg-red-700 hover:bg-red-800 text-white px-4 py-1 rounded cursor-pointer"
+>
+    Logout
+</button>
     </>
 )}
                 </div>
